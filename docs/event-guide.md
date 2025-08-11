@@ -63,6 +63,86 @@ When a notification is sent through the Push channel, this listener is triggered
 
 When a notification is sent through the SMS channel, this listener is triggered. It consumes messages from the `ks-notification-service-notification-sms` topic, parses the payload, and uses the dynamically configured SMS provider to send the notification.
 
+### Kafka Event Listener: runuserRegistrationConfirmationListener
+
+**Event Topic**: `authService.user.created`
+
+When a notification is sent through the `authService.user.created` topic, this listener is triggered. It processes the message, extracts required metadata, and constructs a notification payload using a predefined template (`[object Object]`).
+
+It supports condition-based filtering and optionally enriches the payload by retrieving data from ElasticSearch if the `dataView` source is used (`userDashboardView`).
+
+The notification is sent to the target(s) identified in the payload or in the retrieved data source using the Notification Service.
+
+### Kafka Event Listener: runinviteUserNotificationListener
+
+**Event Topic**: `adminService.invitation.created`
+
+When a notification is sent through the `adminService.invitation.created` topic, this listener is triggered. It processes the message, extracts required metadata, and constructs a notification payload using a predefined template (`[object Object]`).
+
+It supports condition-based filtering and optionally enriches the payload by retrieving data from ElasticSearch if the `dataView` source is used (`invitationDetailView`).
+
+The notification is sent to the target(s) identified in the payload or in the retrieved data source using the Notification Service.
+
+### Kafka Event Listener: runpasswordResetNotificationListener
+
+**Event Topic**: `authService.user.passwordResetRequested`
+
+When a notification is sent through the `authService.user.passwordResetRequested` topic, this listener is triggered. It processes the message, extracts required metadata, and constructs a notification payload using a predefined template (`[object Object]`).
+
+It supports condition-based filtering and optionally enriches the payload by retrieving data from ElasticSearch if the `dataView` source is used (`userDashboardView`).
+
+The notification is sent to the target(s) identified in the payload or in the retrieved data source using the Notification Service.
+
+### Kafka Event Listener: runreminderDeliveryListener
+
+**Event Topic**: `remindersService.reminder.triggered`
+
+When a notification is sent through the `remindersService.reminder.triggered` topic, this listener is triggered. It processes the message, extracts required metadata, and constructs a notification payload using a predefined template (`[object Object]`).
+
+It supports condition-based filtering and optionally enriches the payload by retrieving data from ElasticSearch if the `dataView` source is used (`reminderListView`).
+
+The notification is sent to the target(s) identified in the payload or in the retrieved data source using the Notification Service.
+
+### Kafka Event Listener: runweeklySummaryAvailableListener
+
+**Event Topic**: `weeklySummaryService.weeklySummary.created`
+
+When a notification is sent through the `weeklySummaryService.weeklySummary.created` topic, this listener is triggered. It processes the message, extracts required metadata, and constructs a notification payload using a predefined template (`[object Object]`).
+
+It supports condition-based filtering and optionally enriches the payload by retrieving data from ElasticSearch if the `dataView` source is used (`weeklySummaryView`).
+
+The notification is sent to the target(s) identified in the payload or in the retrieved data source using the Notification Service.
+
+### Kafka Event Listener: runaccountDeactivationConfirmationListener
+
+**Event Topic**: `authService.user.deactivated`
+
+When a notification is sent through the `authService.user.deactivated` topic, this listener is triggered. It processes the message, extracts required metadata, and constructs a notification payload using a predefined template (`[object Object]`).
+
+It supports condition-based filtering and optionally enriches the payload by retrieving data from ElasticSearch if the `dataView` source is used (`userDashboardView`).
+
+The notification is sent to the target(s) identified in the payload or in the retrieved data source using the Notification Service.
+
+### Kafka Event Listener: runlanguagePreferenceChangedListener
+
+**Event Topic**: `localizationService.userLanguagePreference.updated`
+
+When a notification is sent through the `localizationService.userLanguagePreference.updated` topic, this listener is triggered. It processes the message, extracts required metadata, and constructs a notification payload using a predefined template (`[object Object]`).
+
+It supports condition-based filtering and optionally enriches the payload by retrieving data from ElasticSearch if the `dataView` source is used (`userDashboardView`).
+
+The notification is sent to the target(s) identified in the payload or in the retrieved data source using the Notification Service.
+
+### Kafka Event Listener: runrateLimitWarningListener
+
+**Event Topic**: `adminService.userRateLimit.warning`
+
+When a notification is sent through the `adminService.userRateLimit.warning` topic, this listener is triggered. It processes the message, extracts required metadata, and constructs a notification payload using a predefined template (`[object Object]`).
+
+It supports condition-based filtering and optionally enriches the payload by retrieving data from ElasticSearch if the `dataView` source is used (`rateLimitWarningContextView`).
+
+The notification is sent to the target(s) identified in the payload or in the retrieved data source using the Notification Service.
+
 ### Kafka Event Listener: runuserVerificationListener
 
 **Event Topic**: `KS-user-service-email-verification-start`
